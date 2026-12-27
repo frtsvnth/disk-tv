@@ -15,7 +15,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 [Сайт проекта](https://frtsvnth.github.io/disk-tv/) ·
-**[Скачать APK последней версии](https://github.com/frtsvnth/disk-tv/releases/latest/download/DiskTV-New.apk)** ·
+**[Скачать DiskTV-1.7.1.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.1/DiskTV-1.7.1.apk)** ·
 [Все версии](https://github.com/frtsvnth/disk-tv/releases) ·
 [Сообщить о проблеме](https://github.com/frtsvnth/disk-tv/issues)
 
@@ -43,7 +43,7 @@
 для 32- и 64-битных устройств. Подключите телевизор и медиасервер к одной локальной
 сети по Wi-Fi или Ethernet и включите на сервере DLNA / UPnP MediaServer.
 
-1. Скачайте [DiskTV-New.apk](https://github.com/frtsvnth/disk-tv/releases/latest/download/DiskTV-New.apk).
+1. Скачайте [DiskTV-1.7.1.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.1/DiskTV-1.7.1.apk).
 2. Передайте APK на телевизор и откройте его в файловом менеджере.
 3. Если Android запросит разрешение на установку из этого приложения, подтвердите его.
 4. Запустите «Диск ТВ». В разделе «Диски в сети» серверы появляются по мере обнаружения.
@@ -53,7 +53,7 @@
 
 ```sh
 adb connect TV_ADDRESS:5555
-adb -s TV_ADDRESS:5555 install -r DiskTV-New.apk
+adb -s TV_ADDRESS:5555 install -r DiskTV-1.7.1.apk
 adb -s TV_ADDRESS:5555 shell am start -n io.frtsvnth.disktv/ru.tuvio.tools.dlnaclient.MainActivity
 ```
 
@@ -195,15 +195,27 @@ cd disk-tv
 ```sh
 ./gradlew assembleCurrentRelease
 cp app/build/outputs/apk/current/release/app-current-release.apk DiskTV-New.apk
+cp DiskTV-New.apk DiskTV-1.7.1.apk
 python3 tools/update_manifest.py DiskTV-New.apk --aapt "$ANDROID_HOME/build-tools/34.0.0/aapt" > update-new.json
-shasum -a 256 DiskTV-New.apk > SHA256SUMS.txt
+shasum -a 256 DiskTV-1.7.1.apk DiskTV-New.apk > SHA256SUMS.txt
 ```
 
-Приложение получает с GitHub манифест `update-new.json` и APK `DiskTV-New.apk`.
-Файл `SHA256SUMS.txt` нужен для ручной проверки контрольной суммы.
-Ссылка в манифесте привязана к тегу `v<versionName>`.
-Для следующей версии увеличьте `versionCode` и обновите `versionName`
-в [app/build.gradle](app/build.gradle).
+### Публикация на GitHub
+
+Создайте стабильный выпуск с тегом `v1.7.1` и приложите четыре файла —
+`DiskTV-1.7.1.apk`, `DiskTV-New.apk`, `update-new.json` и `SHA256SUMS.txt`.
+Обе копии подписанного APK должны иметь одинаковую контрольную сумму.
+
+Для ручной установки используйте файл с номером версии. Для встроенного обновления
+приложение читает `https://github.com/frtsvnth/disk-tv/releases/latest/download/update-new.json`.
+Уже установленные версии проверяют точный адрес APK для конкретного тега, например
+`https://github.com/frtsvnth/disk-tv/releases/download/v1.7.1/DiskTV-New.apk`.
+
+Для следующего выпуска увеличьте `versionCode` и обновите `versionName`
+в [app/build.gradle](app/build.gradle). Подставьте новый номер в тег, имя
+публичного APK, команды сборки и ссылки для скачивания в обеих языковых частях
+README и в [docs/index.html](docs/index.html). Заново создайте манифест и файл
+контрольных сумм. Имена `DiskTV-New.apk` и `update-new.json` оставьте прежними.
 
 ### Локальные устройства
 
@@ -235,4 +247,4 @@ shasum -a 256 DiskTV-New.apk > SHA256SUMS.txt
 **English** · Disk TV is an Android TV and Google TV DLNA browser with a built-in
 Media3 player, a Continue Watching row, pinned folders and in-folder search.
 Hold OK on a video to choose another player. Requires Android 8.0+.
-[Download the APK](https://github.com/frtsvnth/disk-tv/releases/latest/download/DiskTV-New.apk).
+[Download DiskTV-1.7.1.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.1/DiskTV-1.7.1.apk).
