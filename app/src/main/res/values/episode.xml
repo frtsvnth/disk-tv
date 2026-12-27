@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ru">
+    <string name="next_countdown">Следующая серия через %1$d с</string>
+    <string name="next_now">Смотреть сейчас</string>
+    <string name="next_cancel">Отменить</string>
+</resources>

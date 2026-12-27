@@ -7,7 +7,6 @@
 
     <androidx.media3.ui.PlayerView
         android:id="@+id/playerView"
-        android:keepScreenOn="true"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:use_controller="true"
@@ -31,8 +30,17 @@
         <ru.tuvio.tools.dlnaclient.PlaybackChoiceRow android:id="@+id/speedRow"
             android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
     </LinearLayout>
-    <TextView android:id="@+id/seekTime" style="@style/PlaybackFeedback"
-        android:layout_gravity="bottom|center_horizontal" />
+    <LinearLayout android:id="@+id/seekPanel" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal"
+        android:orientation="vertical" android:gravity="center" android:visibility="gone"
+        android:padding="4dp" android:background="@drawable/preview_bg">
+        <ImageView android:id="@+id/seekPreview" android:layout_width="176dp" android:layout_height="99dp"
+            android:scaleType="fitCenter" android:background="@drawable/preview_bg"
+            android:visibility="gone" android:contentDescription="@null"/>
+        <TextView android:id="@+id/seekTime" style="@style/PlaybackFeedback"
+            android:paddingHorizontal="10dp" android:paddingVertical="4dp"
+            android:visibility="visible" android:textSize="16sp" android:background="@null"/>
+    </LinearLayout>
     <TextView android:id="@+id/playbackStatus" style="@style/PlaybackFeedback"
         android:layout_gravity="top|end" android:layout_marginTop="82dp" android:layout_marginEnd="48dp"
         android:accessibilityLiveRegion="polite" />

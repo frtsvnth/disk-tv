@@ -50,9 +50,9 @@ public class StoreTest {
         RecentStore s = new RecentStore(prefs);
         for (int i = 0; i < 12; i++) s.add(server, new DmsItem("" + i, "0", "Folder " + i, null, null, 0, true, null, null));
         assertEquals(10, new RecentStore(prefs).load().size());
-        assertEquals("11", s.load().get(0).objectId);
+        assertEquals("11", s.load().get(0).folderId);
         s.add(server, new DmsItem("8", "0", "Eight", null, null, 0, true, null, null));
-        assertEquals(10, s.load().size()); assertEquals("8", s.load().get(0).objectId);
+        assertEquals(10, s.load().size()); assertEquals("8", s.load().get(0).folderId);
         assertEquals("/control", s.load().get(0).server.controlUrl);
     }
     @Test public void malformedSavedDataDoesNotCrash() {

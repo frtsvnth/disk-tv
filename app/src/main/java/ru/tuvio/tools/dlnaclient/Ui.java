@@ -1,6 +1,12 @@
 package ru.tuvio.tools.dlnaclient;
 
+import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.text.format.Formatter;
 import android.view.View;
 import java.util.Locale;
@@ -9,11 +15,22 @@ import java.util.Locale;
 final class Ui {
     static void focus(View view, boolean card) {
         view.setOnFocusChangeListener((v, focused) -> {
-            float scale = focused && card ? 1.025f : 1f;
+            float scale = focused && card ? (v.getWidth() > dp(v.getContext(), 480) ? 1.012f : 1.025f) : 1f;
             v.animate().scaleX(scale).scaleY(scale)
                     .translationZ(focused ? dp(v.getContext(), 6) : 0).setDuration(140).start();
         });
     }
+    static void showDialog(Activity owner, Dialog dialog) {
+        dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            int width = Math.min(Ui.dp(owner, 520), owner.getResources().getDisplayMetrics().widthPixels - Ui.dp(owner, 96));
+            window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+            window.setDimAmount(0.72f);
+        }
+    }
+
     static int dp(Context context, float value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
     }
@@ -50,6 +67,8 @@ final class Ui {
         else if (mime.contains("quicktime")) type = "MOV";
         else if (mime.contains("mp2t")) type = "TS";
         else if (mime.contains("mpeg")) type = "MPEG";
-        return item.size > 0 ? type + " · " + Formatter.formatShortFileSize(context, item.size) : type;
+        if (item.durationMs > 0) type += " · " + time(item.durationMs);
+        if (item.size > 0) type += " · " + Formatter.formatShortFileSize(context, item.size);
+        return type;
     }
 }

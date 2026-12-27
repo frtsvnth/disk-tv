@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ru">
+    <string name="playback_network_error">Проверьте, что диск включён и телевизор подключён к той же сети. Затем повторите попытку.</string>
+    <string name="playback_missing_error">Диск не отдал файл. Если его переместили, вернитесь к списку и откройте папку заново.</string>
+    <string name="playback_format_error">Плеер не смог прочитать видео или звук. Попробуйте открыть файл в другом плеере.</string>
+    <string name="playback_unknown_error">Повторите попытку или выберите другой плеер для этого файла.</string>
+    <string name="playback_retry">Повторить</string>
+    <string name="playback_other">Другой плеер</string>
+    <string name="playback_close">К файлам</string>
+    <string name="playback_finished">ОК — посмотреть ещё раз</string>
+</resources>

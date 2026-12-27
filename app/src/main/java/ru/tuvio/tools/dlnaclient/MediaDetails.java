@@ -22,25 +22,46 @@ final class MediaDetails {
   return null;
  }
  static String stem(String title) {
-  return title.toLowerCase(Locale.ROOT).replaceFirst("\\.(mkv|mp4|avi|mov|m2ts|ts|srt|vtt|ass|ssa|ttml)$", "");
+  return title.toLowerCase(Locale.ROOT).replaceFirst("\\.(mkv|mp4|avi|mov|m2ts|ts|webm|m4v|mpg|mpeg|srt|vtt|ass|ssa|ttml)$", "");
  }
  static void addSubtitle(DmsItem video,DmsItem.Subtitle sub) {
   for(DmsItem.Subtitle old:video.subtitles)if(old.url.equals(sub.url))return;
   video.subtitles.add(sub);
  }
  static void attachSidecars(List<DmsItem> items) {
-  for(DmsItem video:items) {
-   if(video.isFolder || video.url==null || subtitleMime(video.mimeType,video.url)!=null)continue;
-   String base=stem(video.title);
-   for(DmsItem sub:items) {
-    if(sub.isFolder||sub.url==null)continue;
-    String mime=subtitleMime(sub.mimeType,sub.url);if(mime==null)continue;
-    String name=stem(sub.title);
-    if(!name.equals(base)&&!name.startsWith(base+"."))continue;
-    String language=name.equals(base)?null:name.substring(base.length()+1);
-    if(language!=null&&!language.matches("[a-z]{2,3}(-[a-z]{2})?"))continue;
-    addSubtitle(video,new DmsItem.Subtitle(sub.url,mime,language,sub.title));
+  attachSidecars(items, null);
+ }
+ static void attachSidecars(List<DmsItem> items, String baseUrl) {
+  // Index once per folder. A subtitle named Film.ru.srt may belong to both
+  // Film.ru.mkv (exact match) and Film.mkv (Russian track).
+  Map<String,List<DmsItem.Subtitle>> byTitle=new HashMap<>();
+  PosterSource posters = new PosterSource(baseUrl);
+  List<DmsItem> media=new ArrayList<>();
+  for(DmsItem item:items) {
+   if(item.isFolder || item.url==null)continue;
+   if(item.isVideo()) { media.add(item); continue; }
+   if(PosterSource.image(item.mimeType, item.url) || PosterSource.image(item.mimeType, item.title)) {
+    posters.add(item);
+    continue;
    }
+   String mime=subtitleMime(item.mimeType,item.url);
+   if(mime==null)continue;
+   String name=stem(item.title);
+   byTitle.computeIfAbsent(name,k->new ArrayList<>())
+           .add(new DmsItem.Subtitle(item.url,mime,null,item.title));
+   int dot=name.lastIndexOf('.');
+   if(dot<0)continue;
+   String language=name.substring(dot+1);
+   if(language.matches("[a-z]{2,3}(-[a-z]{2})?")) {
+    byTitle.computeIfAbsent(name.substring(0,dot),k->new ArrayList<>())
+            .add(new DmsItem.Subtitle(item.url,mime,language,item.title));
+   }
+  }
+  for(DmsItem video:media) {
+   posters.attach(video, media.size()==1);
+   if(byTitle.isEmpty())continue;
+   List<DmsItem.Subtitle> matching=byTitle.get(stem(video.title));
+   if(matching!=null)for(DmsItem.Subtitle sub:matching)addSubtitle(video,sub);
   }
  }
 }

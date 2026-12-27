@@ -1,6 +1,6 @@
 <resources>
-    <dimen name="home_server_card">146dp</dimen>
-    <dimen name="home_servers_height">154dp</dimen>
-    <dimen name="home_recent_card">82dp</dimen>
+    <dimen name="film_art_width">226dp</dimen>
+    <dimen name="home_continue_height">146dp</dimen>
+    <dimen name="home_servers_height">198dp</dimen>
     <dimen name="home_recent_height">90dp</dimen>
 </resources>

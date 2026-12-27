@@ -4,9 +4,11 @@ import org.w3c.dom.*;
 import org.xml.sax.InputSource;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.StringReader;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /** Namespace-aware parsing shared by discovery and ContentDirectory. */
 final class UpnpXml {
@@ -56,6 +58,27 @@ final class UpnpXml {
         }
     }
 
+    private static String resolve(URL base, String address) {
+        if (address.isEmpty()) return null;
+        try {
+            URL url = new URL(base, address.replace(" ", "%20"));
+            if (url.getHost().isEmpty()) return null;
+            if ("http".equals(url.getProtocol()) || "https".equals(url.getProtocol())) return url.toString();
+        } catch (MalformedURLException ignored) {
+            // A broken resource must not prevent the rest of the folder from loading.
+        }
+        return null;
+    }
+
+    private static String albumArt(Element item, URL base) {
+        NodeList images = item.getElementsByTagNameNS("*", "albumArtURI");
+        for (int i = 0; i < images.getLength(); i++) {
+            String url = resolve(base, images.item(i).getTextContent().trim());
+            if (PosterSource.allowed(base.toString(), url)) return url;
+        }
+        return null;
+    }
+
     static Page browse(String soap, String base) throws Exception {
         Element root = document(soap).getDocumentElement();
         if (root.getElementsByTagNameNS("*", "Fault").getLength() > 0)
@@ -65,51 +88,62 @@ final class UpnpXml {
         String didl = results.item(0).getTextContent().trim();
         List<DmsItem> items = new ArrayList<>();
         if (!didl.isEmpty()) {
+            URL baseUrl = new URL(base);
             Element listing = document(didl).getDocumentElement();
             for (Node n = listing.getFirstChild(); n != null; n = n.getNextSibling()) {
                 if (!(n instanceof Element)) continue;
                 Element e = (Element) n;
                 boolean folder = "container".equals(e.getLocalName());
                 if (!folder && !"item".equals(e.getLocalName())) continue;
+                String itemClass = text(e, "class");
+                boolean videoItem = itemClass.toLowerCase(Locale.ROOT).startsWith("object.item.videoitem");
+                String poster = albumArt(e, baseUrl);
                 String url = null, mime = null;
+                int rank = 0;
                 long size = 0, duration = 0;
                 java.util.List<DmsItem.Subtitle> subtitles = new ArrayList<>();
                 NodeList resources = e.getElementsByTagNameNS("*", "res");
                 for (int k = 0; k < resources.getLength(); k++) {
                     Element res = (Element) resources.item(k);
                     String[] protocol = res.getAttribute("protocolInfo").split(":", 4);
-                    String candidate = res.getTextContent().trim();
-                    if (candidate.isEmpty()) continue;
-                    URL resolved = new URL(new URL(base), candidate);
-                    if (!resolved.getProtocol().equals("http") && !resolved.getProtocol().equals("https")) continue;
-                    String candidateMime = protocol.length > 2 ? protocol[2] : "";
-                    String subtitleMime=MediaDetails.subtitleMime(candidateMime,candidate);
-                    if(subtitleMime!=null) {
-                        subtitles.add(new DmsItem.Subtitle(resolved.toString(),subtitleMime,res.getAttribute("lang"),"Субтитры"));
+                    String candidate = resolve(baseUrl, res.getTextContent().trim());
+                    if (candidate == null) continue;
+                    String candidateMime = protocol.length > 2 ? protocol[2].trim().toLowerCase(Locale.ROOT) : "";
+                    String subtitleMime = MediaDetails.subtitleMime(candidateMime, candidate);
+                    if (subtitleMime != null) {
+                        subtitles.add(new DmsItem.Subtitle(candidate, subtitleMime, res.getAttribute("lang"), "Субтитры"));
                         continue;
                     }
-                    boolean video = candidateMime.startsWith("video/");
-                    if (url == null || (video && (mime == null || !mime.startsWith("video/")))) {
-                        url = resolved.toString(); mime = candidateMime;
-                        try { size = Long.parseLong(res.getAttribute("size")); } catch (NumberFormatException ignored) {}
-                        duration=MediaDetails.duration(res.getAttribute("duration"));
+                    boolean image = PosterSource.image(candidateMime, candidate);
+                    if (image) {
+                        if (poster == null && PosterSource.allowed(base, candidate)) poster = candidate;
+                        if (videoItem || folder) continue;
+                    }
+                    // Even an untyped media stream should outrank its cover image.
+                    int priority = image ? 1 : candidateMime.startsWith("video/") ? 3 : 2;
+                    if (priority > rank) {
+                        rank = priority;
+                        url = candidate;
+                        mime = candidateMime;
+                        try { size = Long.parseLong(res.getAttribute("size")); } catch (NumberFormatException ignored) { size = 0; }
+                        duration = MediaDetails.duration(res.getAttribute("duration"));
                     }
                 }
                 String title = text(e, "title");
                 if (title.isEmpty()) title = e.getAttribute("id");
-                if (mime == null || mime.isEmpty()) mime = text(e, "class");
+                if (mime == null || mime.isEmpty() || (videoItem && ("*".equals(mime)
+                        || "application/octet-stream".equals(mime)))) mime = itemClass;
                 DmsItem item=new DmsItem(e.getAttribute("id"), e.getAttribute("parentID"), title,
                         mime, url, size, folder, text(e,"album"),text(e,"artist"),duration,
                         text(e,"date"),text(e,"genre"),text(e,"description"));
+                if (folder || videoItem || item.isVideo()) item.posterUrl = poster;
                 for(DmsItem.Subtitle sub:subtitles)MediaDetails.addSubtitle(item,sub);
                 for(String tag:new String[]{"CaptionInfoEx","CaptionInfo"}) {
                     NodeList captions=e.getElementsByTagNameNS("*",tag);
                     for(int k=0;k<captions.getLength();k++) {
                         Element caption=(Element)captions.item(k);
-                        String address=caption.getTextContent().trim();
-                        if(address.isEmpty())continue;
-                        URL resolved=new URL(new URL(base),address);
-                        if(!resolved.getProtocol().equals("http")&&!resolved.getProtocol().equals("https"))continue;
+                        String address = resolve(baseUrl, caption.getTextContent().trim());
+                        if (address == null) continue;
                         String type="",language="";
                         NamedNodeMap attributes=caption.getAttributes();
                         for(int a=0;a<attributes.getLength();a++) {
@@ -118,7 +152,7 @@ final class UpnpXml {
                             if("lang".equals(attr.getLocalName()))language=attr.getNodeValue();
                         }
                         String subMime=MediaDetails.subtitleMime(type,address);
-                        if(subMime!=null)MediaDetails.addSubtitle(item,new DmsItem.Subtitle(resolved.toString(),subMime,language,"Субтитры"));
+                        if(subMime!=null)MediaDetails.addSubtitle(item,new DmsItem.Subtitle(address,subMime,language,"Субтитры"));
                     }
                 }
                 // Subtitle-only items remain available for sidecar matching.

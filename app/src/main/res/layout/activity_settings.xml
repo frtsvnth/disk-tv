@@ -1,35 +1,158 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/screen_bg" android:orientation="vertical" android:padding="48dp" android:paddingTop="28dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal" android:gravity="center_vertical">
-        <ImageButton android:id="@+id/settingsBack" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="18dp" android:background="@drawable/focus_tile" android:padding="11dp" android:src="@drawable/ic_up" android:contentDescription="@string/back"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings" android:textSize="28sp" android:fontFamily="sans-serif-medium" android:textColor="@color/text_white"/>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/screen_bg"
+    android:orientation="vertical"
+    android:paddingStart="48dp"
+    android:paddingTop="22dp"
+    android:paddingEnd="48dp"
+    android:paddingBottom="18dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/settingsBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="18dp"
+            android:background="@drawable/focus_tile"
+            android:contentDescription="@string/back"
+            android:padding="11dp"
+            android:src="@drawable/ic_up" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/settings"
+            android:textColor="@color/text_white"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/settingsVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_dim"
+            android:textSize="14sp" />
     </LinearLayout>
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-    <Button android:id="@+id/checkUpdates" style="@style/ActionButton"
-        android:layout_width="wrap_content" android:layout_height="44dp"
-        android:layout_marginTop="12dp" android:text="@string/update_check"/>
-    <Button android:id="@+id/migrateApp" style="@style/ActionButton"
-        android:layout_width="wrap_content" android:layout_height="44dp"
-        android:layout_marginTop="8dp" android:text="@string/migration_action" android:visibility="gone"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:background="@drawable/card_bg" android:padding="24dp" android:orientation="vertical">
-        <TextView style="@style/SectionTitle" android:text="@string/default_player"/>
-        <TextView android:id="@+id/currentPlayer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="22sp" android:textColor="@color/text_white"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/default_player_hint" android:textSize="14sp" android:textColor="@color/text_dim"/>
-        <Button android:id="@+id/chooseDefaultPlayer" style="@style/ActionButton" android:layout_width="wrap_content" android:layout_height="44dp" android:layout_marginTop="22dp" android:text="@string/choose_player"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="18dp"
+        android:background="@color/border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <ScrollView
+            android:layout_width="212dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="24dp"
+            android:focusable="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout style="@style/SettingsGroup">
+                <Button
+                    android:id="@+id/tabPlayback"
+                    style="@style/SettingsTab"
+                    android:drawableStart="@drawable/ic_play"
+                    android:nextFocusUp="@id/settingsBack"
+                    android:text="@string/settings_playback" />
+
+                <Button
+                    android:id="@+id/tabTracks"
+                    style="@style/SettingsTab"
+                    android:drawableStart="@drawable/ic_settings_tracks"
+                    android:text="@string/settings_tracks" />
+
+                <Button
+                    android:id="@+id/tabFolders"
+                    style="@style/SettingsTab"
+                    android:drawableStart="@drawable/ic_folder"
+                    android:text="@string/settings_folders" />
+
+                <Button
+                    android:id="@+id/tabApplication"
+                    style="@style/SettingsTab"
+                    android:drawableStart="@drawable/ic_settings_about"
+                    android:nextFocusDown="@id/tabApplication"
+                    android:text="@string/settings_application" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:id="@+id/settingsOptions"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:focusable="false"
+            android:overScrollMode="never"
+            android:scrollbars="vertical">
+
+            <LinearLayout style="@style/SettingsGroup">
+                <LinearLayout
+                    android:id="@+id/playbackOptions"
+                    style="@style/SettingsGroup">
+                    <include android:id="@+id/chooseDefaultPlayer" layout="@layout/item_setting" />
+                    <include android:id="@+id/autoNext" layout="@layout/item_setting" />
+                    <include android:id="@+id/seekStep" layout="@layout/item_setting" />
+                    <include android:id="@+id/seekPreviews" layout="@layout/item_setting" />
+                    <include android:id="@+id/aspectMode" layout="@layout/item_setting" />
+                    <include android:id="@+id/networkBuffer" layout="@layout/item_setting" />
+                    <include android:id="@+id/frameMatching" layout="@layout/item_setting" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/trackOptions"
+                    style="@style/SettingsGroup"
+                    android:visibility="gone">
+                    <include android:id="@+id/audioLanguage" layout="@layout/item_setting" />
+                    <include android:id="@+id/subtitleLanguage" layout="@layout/item_setting" />
+                    <include android:id="@+id/subtitleSize" layout="@layout/item_setting" />
+                    <include android:id="@+id/subtitleStyle" layout="@layout/item_setting" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/folderOptions"
+                    style="@style/SettingsGroup"
+                    android:visibility="gone">
+                    <include android:id="@+id/sortField" layout="@layout/item_setting" />
+                    <include android:id="@+id/sortDirection" layout="@layout/item_setting" />
+                    <include android:id="@+id/sortFolders" layout="@layout/item_setting" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/applicationOptions"
+                    style="@style/SettingsGroup"
+                    android:visibility="gone">
+                    <include android:id="@+id/showProgress" layout="@layout/item_setting" />
+                    <include android:id="@+id/showRecent" layout="@layout/item_setting" />
+                    <include android:id="@+id/checkUpdates" layout="@layout/item_setting" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
     </LinearLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="@string/external_progress_hint" android:textSize="13sp" android:textColor="@color/text_mid"/>
-    <TextView style="@style/SectionTitle" android:layout_marginTop="24dp" android:text="Сортировка"/>
-    <Button android:id="@+id/sortField" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="12dp"/>
-    <Button android:id="@+id/sortDirection" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <Button android:id="@+id/sortFolders" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <TextView style="@style/SectionTitle" android:layout_marginTop="28dp" android:text="Встроенный плеер"/>
-    <Button android:id="@+id/audioLanguage" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <Button android:id="@+id/subtitleLanguage" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <Button android:id="@+id/subtitleSize" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <Button android:id="@+id/subtitleStyle" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <Button android:id="@+id/seekStep" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <Button android:id="@+id/aspectMode" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <Button android:id="@+id/networkBuffer" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <Button android:id="@+id/frameMatching" style="@style/ActionButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Частота подстраивается только в пределах текущего разрешения, если телевизор поддерживает подходящий режим. При смене режима возможно краткое затемнение." android:textSize="12sp" android:textColor="@color/text_dim"/>
-    </LinearLayout></ScrollView>
+
+    <TextView
+        android:id="@+id/settingsHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:minLines="2"
+        android:textColor="@color/text_dim"
+        android:textSize="14sp" />
 </LinearLayout>

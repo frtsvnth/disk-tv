@@ -1,5 +1,7 @@
 package ru.tuvio.tools.dlnaclient;
 
+import android.app.Dialog;
+import android.content.Intent;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -24,6 +26,11 @@ public class PlayerActivity extends AppCompatActivity {
  private boolean expandedPanel;
  private boolean playbackFeedbackEnabled;
  private TextView seekTime, playbackStatus;
+ private View seekPanel;
+ private ImageView seekFrame;
+ private SeekPreview previews;
+ private NextEpisodePrompt nextEpisode;
+ private boolean foreground;
  private static final int COMPACT_TIMEOUT_MS = 5000;
  private PlaybackPreferences prefs;
  private ResumeStore store;
@@ -33,15 +40,27 @@ public class PlayerActivity extends AppCompatActivity {
  private boolean playWhenReady=true,completed,ready;
  private int originalDisplayMode;
  private AlertDialog dialog;
+ private Dialog errorDialog;
  private PlaybackChoiceRow audioRow, captionRow, speedRow;
  private static final float[] SPEEDS = {0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f};
  private final Handler handler=new Handler(Looper.getMainLooper());
  private final Runnable hideSeekTime = () -> {
-  seekTime.setVisibility(View.GONE);
+  seekPanel.setVisibility(View.GONE);
+  if (previews != null) previews.hide();
   updateSubtitlePadding();
  };
  private final Runnable hidePlaybackStatus = () -> playbackStatus.setVisibility(View.GONE);
- private final Runnable saver=new Runnable(){@Override public void run(){savePosition();handler.postDelayed(this,5000);}};
+ private int artworkAttempts;
+ private final Runnable saver=new Runnable(){
+  @Override public void run(){
+   savePosition();
+   if (artworkAttempts < 3 && player != null && player.isPlaying() && foreground) {
+    artworkAttempts++;
+    Posters.capture(playerView.getVideoSurfaceView(), server, item);
+   }
+   handler.postDelayed(this,5000);
+  }
+ };
  @Override protected void onCreate(Bundle state){
   super.onCreate(state);setContentView(R.layout.activity_player);
   server=(Server)getIntent().getSerializableExtra("server");item=(DmsItem)getIntent().getSerializableExtra("item");
@@ -54,6 +73,10 @@ public class PlayerActivity extends AppCompatActivity {
   progressBar = playerView.findViewById(androidx.media3.ui.R.id.exo_progress);
   progressBar.setBaseIncrement(prefs.seekMs());
   seekTime = findViewById(R.id.seekTime);
+  seekPanel = findViewById(R.id.seekPanel);
+  seekFrame = findViewById(R.id.seekPreview);
+  seekFrame.setClipToOutline(true);
+  seekPanel.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob) -> updateSubtitlePadding());
   playbackStatus = findViewById(R.id.playbackStatus);
   progressBar.addListener(new TimeBar.OnScrubListener() {
    @Override public void onScrubStart(TimeBar bar, long target) { showSeekTime(target); }
@@ -101,7 +124,15 @@ public class PlayerActivity extends AppCompatActivity {
   seekTime.setText(duration > 0
     ? getString(R.string.seek_time_total, Ui.time(target), Ui.time(duration))
     : Ui.time(target));
-  seekTime.setVisibility(View.VISIBLE);
+  seekPanel.setVisibility(View.VISIBLE);
+  int width = playerView.getWidth();
+  float offset = duration > 0 ? (target / (float) duration - 0.5f) * progressBar.getWidth() : 0f;
+  float limit = Math.max(0, width / 2f - Ui.dp(this, 132));
+  seekPanel.setTranslationX(Math.max(-limit, Math.min(limit, offset)));
+  if (previews != null && duration > 0 && player.isCurrentMediaItemSeekable()
+    && (!expandedPanel || playerView.getHeight() >= Ui.dp(this, 480))) {
+   previews.show(Math.min(target, duration - 1));
+  } else if (previews != null) previews.hide();
   updateSubtitlePadding();
  }
 
@@ -117,7 +148,7 @@ public class PlayerActivity extends AppCompatActivity {
   playbackRows.setVisibility(showRows ? View.VISIBLE : View.GONE);
   playerChrome.setVisibility(showRows ? View.VISIBLE : View.GONE);
   bottomBar.setVisibility(showRows ? View.VISIBLE : View.GONE);
-  controlsScrim.setBackgroundResource(showRows ? androidx.media3.ui.R.color.exo_black_opacity_60
+  controlsScrim.setBackgroundResource(showRows ? R.color.player_scrim
     : R.drawable.player_timeline_scrim);
   android.widget.FrameLayout.LayoutParams layout = (android.widget.FrameLayout.LayoutParams) progressBar.getLayoutParams();
   int margin = getResources().getDimensionPixelSize(showRows
@@ -126,13 +157,13 @@ public class PlayerActivity extends AppCompatActivity {
    layout.bottomMargin = margin;
    progressBar.setLayoutParams(layout);
   }
-  FrameLayout.LayoutParams seekLayout = (FrameLayout.LayoutParams) seekTime.getLayoutParams();
+  FrameLayout.LayoutParams seekLayout = (FrameLayout.LayoutParams) seekPanel.getLayoutParams();
   int seekMargin = margin + Ui.dp(this, 34);
   if (seekLayout.bottomMargin != seekMargin) {
    seekLayout.bottomMargin = seekMargin;
-   seekTime.setLayoutParams(seekLayout);
+   seekPanel.setLayoutParams(seekLayout);
   }
-  if (!controlsVisible) seekTime.setVisibility(View.GONE);
+  if (!controlsVisible) hideSeekTime.run();
   updateSubtitlePadding();
  }
 
@@ -143,7 +174,8 @@ public class PlayerActivity extends AppCompatActivity {
   boolean controlsVisible = playerView.isControllerFullyVisible();
   int margin = getResources().getDimensionPixelSize(expandedPanel
     ? R.dimen.player_expanded_timeline_margin : R.dimen.player_compact_timeline_margin);
-  int clearance = seekTime.getVisibility() == View.VISIBLE ? 84 : 18;
+  int clearance = seekPanel.getVisibility() == View.VISIBLE
+    ? (seekFrame.getVisibility() == View.VISIBLE ? 180 : 84) : 18;
   float padding = controlsVisible ? Math.max(0.08f, Math.min(0.65f, (margin + Ui.dp(this, clearance)) / (float) height)) : 0.08f;
   subtitles.setBottomPaddingFraction(padding);
  }
@@ -166,6 +198,7 @@ public class PlayerActivity extends AppCompatActivity {
 
  @Override protected void onStart(){
   super.onStart();if(isFinishing()||item==null||playerView==null)return;
+  if (prefs.seekPreviews()) previews = new SeekPreview(seekFrame, item.url);
   DefaultLoadControl load=new DefaultLoadControl.Builder().setBufferDurationsMs(15000,60000,1000,2500)
     .setTargetBufferBytes(prefs.bufferMb()*1024*1024).setPrioritizeTimeOverSizeThresholds(false).build();
   player=new ExoPlayer.Builder(this).setRenderersFactory(new DefaultRenderersFactory(this).setEnableDecoderFallback(true))
@@ -180,9 +213,27 @@ public class PlayerActivity extends AppCompatActivity {
   player.setPlaybackSpeed(speed());
   updatePlaybackRows();
   player.addListener(new Player.Listener(){
+   @Override public void onEvents(Player current, Player.Events events) {
+    playerView.setKeepScreenOn(current.isPlaying() && current.getCurrentTracks().isTypeSelected(C.TRACK_TYPE_VIDEO));
+   }
    @Override public void onPlaybackStateChanged(int state){
-    if(state==Player.STATE_READY){ready=true;if(completed&&player.getCurrentPosition()<player.getDuration()-1000)completed=false;matchFrameRate();}
-    if(state==Player.STATE_ENDED){completed=true;store.setWatched(server.udn,item.objectId,true);}
+    if (state == Player.STATE_READY) {
+     ready = true;
+     if (completed && (player.getDuration() <= 0 || player.getCurrentPosition() < player.getDuration() - 1000)) {
+      completed = false;
+      hidePlaybackStatus.run();
+     }
+     matchFrameRate();
+    }
+    if (state == Player.STATE_ENDED) {
+     boolean firstEnd = !completed;
+     completed = true;
+     store.setWatched(server.udn, item.objectId, true);
+     handler.removeCallbacks(hidePlaybackStatus);
+     playbackStatus.setText(R.string.playback_finished);
+     playbackStatus.setVisibility(View.VISIBLE);
+     if (firstEnd && foreground && !isFinishing()) offerNextEpisode();
+    }
    }
    @Override public void onPlayWhenReadyChanged(boolean playing, int reason) {
     if (playbackFeedbackEnabled && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) {
@@ -193,7 +244,7 @@ public class PlayerActivity extends AppCompatActivity {
    @Override public void onTracksChanged(Tracks tracks){restoreTrack(C.TRACK_TYPE_AUDIO); restoreTrack(C.TRACK_TYPE_TEXT); updateForcedSubtitles(tracks); updatePlaybackRows();}
    @Override public void onVideoSizeChanged(VideoSize size){matchFrameRate();}
    @Override public void onMediaMetadataChanged(MediaMetadata metadata){((TextView)findViewById(R.id.playingTitle)).setText(metadata.title==null?item.title:metadata.title);}
-   @Override public void onPlayerError(PlaybackException error){Toast.makeText(PlayerActivity.this,getString(R.string.error_play)+"\n"+error.getErrorCodeName(),Toast.LENGTH_LONG).show();}
+   @Override public void onPlayerError(PlaybackException error) { showPlaybackError(error); }
   });
   MediaItem.Builder media=new MediaItem.Builder().setUri(item.url);
   List<MediaItem.SubtitleConfiguration> subtitles=new ArrayList<>();
@@ -209,6 +260,74 @@ public class PlayerActivity extends AppCompatActivity {
   collapsePanel();
   handler.postDelayed(saver,5000);
  }
+
+ private void offerNextEpisode() {
+  String title = getIntent().getStringExtra("nextTitle");
+  if (title == null || title.isEmpty() || !prefs.autoNext()) return;
+  if (dialog != null) dialog.dismiss();
+  hideSeekTime.run();
+  hidePlaybackStatus.run();
+  nextEpisode = new NextEpisodePrompt(this, title, () -> {
+   if (!foreground || !completed || isFinishing() || player == null
+       || player.getPlaybackState() != Player.STATE_ENDED) return;
+   setResult(RESULT_OK, new Intent().putExtra("playNextAfter", item.objectId));
+   finish();
+  }, () -> {
+   if (foreground && completed && !isFinishing()) playbackStatus.setVisibility(View.VISIBLE);
+  });
+ }
+
+ private void showPlaybackError(PlaybackException error) {
+  if (isFinishing() || isDestroyed() || player == null) return;
+  savePosition();
+  ready = false;
+  if (dialog != null) dialog.dismiss();
+  if (errorDialog != null) errorDialog.dismiss();
+  int message;
+  switch (error.errorCode) {
+   case PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED:
+   case PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT:
+   case PlaybackException.ERROR_CODE_TIMEOUT:
+    message = R.string.playback_network_error;
+    break;
+   case PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS:
+   case PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND:
+    message = R.string.playback_missing_error;
+    break;
+   case PlaybackException.ERROR_CODE_DECODER_INIT_FAILED:
+   case PlaybackException.ERROR_CODE_DECODING_FAILED:
+   case PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES:
+   case PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED:
+   case PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED:
+   case PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED:
+    message = R.string.playback_format_error;
+    break;
+   default:
+    message = R.string.playback_unknown_error;
+  }
+  Dialog errorPanel = new Dialog(this);
+  errorDialog = errorPanel;
+  errorPanel.requestWindowFeature(Window.FEATURE_NO_TITLE);
+  errorPanel.setContentView(R.layout.dialog_playback_error);
+  ((TextView) errorPanel.findViewById(R.id.playbackErrorDetail)).setText(message);
+  View retry = errorPanel.findViewById(R.id.retryPlayback);
+  retry.setOnClickListener(v -> {
+   errorPanel.dismiss();
+   if (player == null) return;
+   player.prepare();
+   player.play();
+   collapsePanel();
+  });
+  errorPanel.findViewById(R.id.changePlayer).setOnClickListener(v -> {
+   setResult(RESULT_FIRST_USER, new Intent().putExtra("item", item));
+   finish();
+  });
+  errorPanel.findViewById(R.id.returnToFiles).setOnClickListener(v -> finish());
+  errorPanel.setOnCancelListener(d -> finish());
+  Ui.showDialog(this, errorPanel);
+  retry.requestFocus();
+ }
+
  private void configureAutomaticSubtitles(TrackSelectionParameters.Builder builder) {
   String mode = prefs.string("subtitle_language", "forced");
   boolean forcedOnly = mode.equals("forced");
@@ -392,12 +511,25 @@ public class PlayerActivity extends AppCompatActivity {
   int selected=FrameRateMatcher.choose(format.frameRate,rates,currentIndex);
   if(selected>=0&&selected!=currentIndex){WindowManager.LayoutParams params=getWindow().getAttributes();params.preferredDisplayModeId=modes.get(selected).getModeId();getWindow().setAttributes(params);}
  }
- private void savePosition(){if(player!=null&&ready&&!completed)store.save(server.udn,item.objectId,item.title,item.url,player.getCurrentPosition(),player.getDuration());}
- @Override protected void onPause(){playbackFeedbackEnabled=false;if(player!=null){savePosition();playWhenReady=player.getPlayWhenReady();player.pause();}super.onPause();}
- @Override protected void onResume(){super.onResume();if(player!=null)player.setPlayWhenReady(playWhenReady&&!completed);playbackFeedbackEnabled=true;}
+ private void savePosition() {
+  if (player == null || !ready || completed) return;
+  store.save(server, getIntent().getStringExtra("folderId"), getIntent().getStringExtra("folderPath"),
+    item, player.getCurrentPosition(), player.getDuration());
+ }
+ @Override protected void onPause(){
+  foreground=false;
+  if(nextEpisode!=null){nextEpisode.dismiss();nextEpisode=null;}
+  playbackFeedbackEnabled=false;
+  if(player!=null){savePosition();playWhenReady=player.getPlayWhenReady();player.pause();}
+  super.onPause();
+ }
+ @Override protected void onResume(){super.onResume();foreground=true;if(player!=null)player.setPlayWhenReady(playWhenReady&&!completed);playbackFeedbackEnabled=true;}
  @Override protected void onStop(){
+  if (errorDialog != null) { errorDialog.dismiss(); errorDialog = null; }
+  if (playerView != null) playerView.setKeepScreenOn(false);
   handler.removeCallbacks(saver);handler.removeCallbacks(hideSeekTime);handler.removeCallbacks(hidePlaybackStatus);
-  if (seekTime != null) hideSeekTime.run();
+  if (previews != null) { previews.stop(); previews = null; }
+  if (seekPanel != null) hideSeekTime.run();
   if (playbackStatus != null) hidePlaybackStatus.run();
   if(player!=null){savePosition();position=player.getCurrentPosition();playerView.setPlayer(null);player.release();player=null;ready=false;}
   WindowManager.LayoutParams params=getWindow().getAttributes();params.preferredDisplayModeId=originalDisplayMode;getWindow().setAttributes(params);super.onStop();
@@ -450,7 +582,10 @@ public class PlayerActivity extends AppCompatActivity {
      boolean committedSeek = playerView.isControllerFullyVisible()
        && progressBar.isFocused() && progressBar.onKeyDown(key, event);
      if (!committedSeek) {
-      if (player.getPlayWhenReady()) player.pause();
+      if (player.getPlaybackState() == Player.STATE_ENDED) {
+       player.seekToDefaultPosition();
+       player.play();
+      } else if (player.getPlayWhenReady()) player.pause();
       else player.play();
      }
      collapsePanel();

@@ -12,7 +12,7 @@ public class UpdateReleaseTest {
         return new JSONObject()
                 .put("versionCode", 6).put("versionName", "1.4.0").put("size", 4096)
                 .put("sha256", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
-                .put("apkUrl", "https://github.com/frtsvnth/disk-tv/releases/download/v1.4.0/DiskTV.apk");
+                .put("apkUrl", "https://github.com/frtsvnth/disk-tv/releases/download/v1.4.0/DiskTV-New.apk");
     }
 
     @Test public void readsVersionAndAssetFromRelease() throws Exception {
@@ -22,17 +22,16 @@ public class UpdateReleaseTest {
         assertEquals(manifest().getString("apkUrl"), update.apkUrl());
     }
 
-    @Test public void selectsTheCorrectAssetForEachPackage() throws Exception {
-        String newAsset = "https://github.com/frtsvnth/disk-tv/releases/download/v1.4.0/DiskTV-New.apk";
-        JSONObject current = manifest().put("apkUrl", newAsset);
-        assertEquals(newAsset, UpdateRelease.parse(current.toString(), false).apkUrl());
-        assertThrows(JSONException.class, () -> UpdateRelease.parse(current.toString(), true));
-        assertThrows(JSONException.class, () -> UpdateRelease.parse(manifest().toString(), false));
+    @Test public void acceptsOnlyTheCurrentDistribution() throws Exception {
+        assertEquals("https://github.com/frtsvnth/disk-tv/releases/latest/download/update-new.json",
+                UpdateRelease.manifestUrl());
+        String oldAsset = "https://github.com/frtsvnth/disk-tv/releases/download/v1.4.0/DiskTV.apk";
+        assertThrows(JSONException.class, () -> UpdateRelease.parse(manifest().put("apkUrl", oldAsset).toString()));
     }
 
     @Test public void rejectsForeignAssetAndInvalidHashOrSize() throws Exception {
         assertThrows(JSONException.class, () -> UpdateRelease.parse(
-                manifest().put("apkUrl", "https://example.invalid/DiskTV.apk").toString()));
+                manifest().put("apkUrl", "https://example.invalid/DiskTV-New.apk").toString()));
         assertThrows(JSONException.class, () -> UpdateRelease.parse(
                 manifest().put("sha256", "incomplete").toString()));
         assertThrows(JSONException.class, () -> UpdateRelease.parse(

@@ -10,8 +10,8 @@ android {
         applicationId 'io.frtsvnth.disktv'
         minSdk 26
         targetSdk 34
-        versionCode 13
-        versionName '1.6.4'
+        versionCode 15
+        versionName '1.7.1'
     }
 
     buildFeatures {
@@ -22,11 +22,6 @@ android {
     productFlavors {
         current {
             dimension 'distribution'
-        }
-        legacy {
-            dimension 'distribution'
-            applicationId 'ru.tuvio.tools.dlnaclient'
-            resValue 'string', 'launcher_name', 'Диск ТВ (старая версия)'
         }
     }
 

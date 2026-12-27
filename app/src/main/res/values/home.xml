@@ -1,0 +1,76 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ru">
+    <string name="continue_watching">Продолжить просмотр</string>
+    <string name="home_options">Удерживайте ОК, чтобы открыть меню</string>
+    <string name="home_pin_hint">Удерживайте ОК, чтобы управлять папками</string>
+    <string name="home_time">%1$s из %2$s</string>
+    <string name="home_hide">Убрать с главной, сохранив позицию</string>
+    <string name="home_open_folder">Открыть папку</string>
+    <string name="home_pin">Закрепить в начале</string>
+    <string name="home_unpin">Открепить</string>
+    <string name="home_pin_limit">Можно закрепить до 10 папок</string>
+    <string name="home_pinned">Закреплена</string>
+    <string name="home_folders">Мои папки</string>
+    <string name="home_remove">Убрать с главной</string>
+    <string name="home_search">Ищем диски в сети…</string>
+    <string name="home_search_tip">Диски появятся здесь автоматически.</string>
+    <string name="home_no_drives">Диски не найдены</string>
+    <string name="home_no_network">Нет подключения к сети</string>
+    <string name="home_no_network_tip">Подключите телевизор к домашней сети по Wi-Fi или кабелю.</string>
+    <string name="home_no_drives_tip">Включите DLNA на диске. Убедитесь, что диск и телевизор в одной сети.</string>
+    <string name="home_retry">ОК — повторить поиск</string>
+    <string name="home_address">%1$s:%2$d</string>
+    <string name="home_open_drive">Открыть диск</string>
+    <string name="home_folders_hint">Здесь появятся папки, которые вы открывали на диске.</string>
+    <string name="home_network_error">Не удалось завершить поиск</string>
+
+    <style name="HomeButton" parent="ActionButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:drawablePadding">9dp</item>
+        <item name="android:drawableTint">@color/button_text</item>
+        <item name="android:paddingHorizontal">16dp</item>
+    </style>
+    <style name="HomeHeading">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">26dp</item>
+        <item name="android:layout_marginHorizontal">8dp</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginBottom">3dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="HomeHint" parent="ItemSubtitle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">14dp</item>
+        <item name="android:gravity">end</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="HomeRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/home_recent_height</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">6dp</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:clipChildren">false</item>
+        <item name="android:overScrollMode">never</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:focusable">false</item>
+    </style>
+    <style name="HomeCard">
+        <item name="android:layout_width">396dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginEnd">14dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">@drawable/home_surface</item>
+        <item name="android:foreground">@drawable/home_outline</item>
+    </style>
+    <style name="HomeArt">
+        <item name="android:layout_width">360dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_gravity">end</item>
+        <item name="android:scaleType">fitXY</item>
+    </style>
+</resources>

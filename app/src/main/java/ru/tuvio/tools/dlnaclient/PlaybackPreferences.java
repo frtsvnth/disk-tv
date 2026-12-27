@@ -12,6 +12,10 @@ final class PlaybackPreferences {
  void set(String key,int value){prefs.edit().putInt(key,value).apply();}
  void set(String key,boolean value){prefs.edit().putBoolean(key,value).apply();}
  void remove(String key){prefs.edit().remove(key).apply();}
+ boolean autoNext(){return bool("auto_next",true);}
+ void setAutoNext(boolean enabled){set("auto_next",enabled);}
+ boolean seekPreviews(){return bool("seek_previews",true);}
+ void setSeekPreviews(boolean enabled){set("seek_previews",enabled);}
  long seekMs(){int n=integer("seek",1);return (n==1||n==2||n==5||n==10?n:1)*1000L;}
  int bufferMb(){int n=integer("buffer",32);return n==16||n==32||n==64?n:32;}
  int subtitleSize(){return Math.max(14,Math.min(48,integer("subtitle_size",22)));}

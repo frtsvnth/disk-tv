@@ -11,10 +11,9 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("apk", type=Path)
 parser.add_argument("--aapt", required=True, help="Path to aapt from Android Build Tools")
 args = parser.parse_args()
-packages = {"DiskTV.apk": "ru.tuvio.tools.dlnaclient", "DiskTV-New.apk": "io.frtsvnth.disktv"}
-expected_package = packages.get(args.apk.name)
-if expected_package is None:
-    parser.error("Use DiskTV.apk for legacy or DiskTV-New.apk for the current package")
+expected_package = "io.frtsvnth.disktv"
+if args.apk.name != "DiskTV-New.apk":
+    parser.error("Use DiskTV-New.apk")
 package = subprocess.check_output(
     [args.aapt, "dump", "badging", str(args.apk)], text=True
 ).splitlines()[0]

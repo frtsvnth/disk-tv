@@ -24,6 +24,7 @@ final class AppUpdates {
     private final AppCompatActivity activity;
     private final SharedPreferences preferences;
     private boolean busy;
+    private UpdateRelease pendingOffer;
 
     AppUpdates(AppCompatActivity activity) {
         this.activity = activity;
@@ -31,20 +32,32 @@ final class AppUpdates {
     }
 
     void check(boolean manual) {
+        // The worker can finish after the user has already opened a folder.
+        if (!manual && pendingOffer != null) {
+            UpdateRelease release = pendingOffer;
+            pendingOffer = null;
+            preferences.edit().putLong("lastCheck", System.currentTimeMillis()).apply();
+            if (!isSnoozed(release)) offer(release);
+            return;
+        }
         long now = System.currentTimeMillis();
         long elapsed = now - preferences.getLong("lastCheck", 0);
         if (busy || (!manual && elapsed >= 0 && elapsed < CHECK_INTERVAL_MS)) return;
         busy = true;
-        preferences.edit().putLong("lastCheck", now).apply();
         if (manual) toast(R.string.update_checking);
         WORKER.execute(() -> {
             try {
-                UpdateRelease release = UpdateClient.latest(MigrationData.isLegacy());
+                UpdateRelease release = UpdateClient.latest();
                 long installed = installedVersion();
                 activity.runOnUiThread(() -> {
                     busy = false;
+                    if (!active() && release.versionCode > installed) {
+                        if (!manual) pendingOffer = release;
+                        return;
+                    }
+                    preferences.edit().putLong("lastCheck", System.currentTimeMillis()).apply();
                     if (!active()) return;
-                    if (release == null || release.versionCode <= installed) {
+                    if (release.versionCode <= installed) {
                         if (manual) toast(R.string.update_current);
                     } else if (manual || !isSnoozed(release)) {
                         offer(release);
@@ -55,33 +68,6 @@ final class AppUpdates {
                 activity.runOnUiThread(() -> {
                     busy = false;
                     if (manual && active()) toast(R.string.update_check_error);
-                });
-            }
-        });
-    }
-
-    void migrate() {
-        if (busy || !MigrationData.isLegacy()) return;
-        Intent open = activity.getPackageManager().getLeanbackLaunchIntentForPackage(MigrationData.CURRENT_PACKAGE);
-        if (open != null) {
-            activity.startActivity(open);
-            return;
-        }
-        busy = true;
-        toast(R.string.update_checking);
-        WORKER.execute(() -> {
-            try {
-                UpdateRelease release = UpdateClient.latest(false);
-                activity.runOnUiThread(() -> {
-                    busy = false;
-                    if (!active()) return;
-                    if (release == null) toast(R.string.update_check_error);
-                    else offer(release);
-                });
-            } catch (Exception error) {
-                activity.runOnUiThread(() -> {
-                    busy = false;
-                    if (active()) toast(R.string.update_check_error);
                 });
             }
         });

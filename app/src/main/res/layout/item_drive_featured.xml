@@ -1,0 +1,19 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/HomeCard">
+    <ImageView android:id="@+id/landscape" style="@style/HomeArt" android:contentDescription="@null" android:layout_width="488dp"
+        android:src="@drawable/lake"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:paddingStart="24dp" android:paddingEnd="130dp" android:gravity="center_vertical"
+        android:orientation="vertical">
+        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_server"
+            app:tint="@color/accent_cyan" android:contentDescription="@null"/>
+        <TextView android:id="@+id/serverName" style="@style/ItemTitle"
+            android:layout_marginTop="6dp" android:textSize="26sp"/>
+        <TextView android:id="@+id/serverAddress" style="@style/ItemSubtitle"
+            android:layout_marginTop="5dp" android:textSize="14sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/home_open_drive" android:textSize="15sp" android:layout_marginTop="18dp"
+            android:textColor="@color/accent_cyan" android:fontFamily="sans-serif-medium"
+            app:drawableEndCompat="@drawable/ic_chevron" android:drawablePadding="6dp" android:gravity="center_vertical"/>
+    </LinearLayout>
+</FrameLayout>

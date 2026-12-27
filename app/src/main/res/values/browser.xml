@@ -1,0 +1,32 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ru">
+    <string name="browser_search">Поиск</string>
+    <string name="browser_search_title">Поиск в этой папке</string>
+    <string name="browser_search_folder">Поиск в папке «%1$s»</string>
+    <string name="browser_search_query">«%1$s»</string>
+    <string name="browser_search_hint">Название файла или папки</string>
+    <string name="browser_find">Найти</string>
+    <string name="browser_clear">Сбросить поиск</string>
+    <string name="browser_no_matches">Ничего не найдено. Измените запрос или нажмите «Назад», чтобы увидеть всю папку.</string>
+    <string name="browser_help">← Поиск    ·    → Сортировка    ·    Долгое ОК — закрепить папку или выбрать плеер</string>
+    <string name="browser_search_help">← Изменить запрос    ·    → Сортировка    ·    Назад — сбросить поиск</string>
+    <string name="folder_pinned">Папка закреплена на главной</string>
+    <string name="folder_unpinned">Папка откреплена</string>
+    <string name="browser_sort">Сортировка</string>
+    <string name="browser_sort_title">Сортировка во всех папках</string>
+    <string name="browser_sort_ascending">По возрастанию</string>
+    <string name="browser_sort_descending">По убыванию</string>
+    <string name="browser_folders_first">Сначала папки</string>
+    <string name="browser_apply">Применить</string>
+    <string name="browser_resume_missing">Не удалось продолжить просмотр. Проверьте, что видео по-прежнему в этой папке.</string>
+    <style name="BrowserOption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:background">@drawable/focus_tile</item>
+        <item name="android:buttonTint">@color/accent_cyan</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>

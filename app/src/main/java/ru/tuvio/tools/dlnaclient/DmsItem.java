@@ -1,6 +1,8 @@
 package ru.tuvio.tools.dlnaclient;
 
 import java.io.Serializable;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
 /** Single browse item: a folder or a file exposed by a DLNA MediaServer. */
 public class DmsItem implements Serializable {
@@ -10,6 +12,7 @@ public class DmsItem implements Serializable {
     public final String title;
     public final String mimeType;
     public final String url;          // http://... for playable items, null for folders
+    public String posterUrl;          // Optional local artwork, resolved from the server listing.
     public final long size;
     public final boolean isFolder;
     public final String album;
@@ -42,6 +45,19 @@ public class DmsItem implements Serializable {
         this.isFolder = isFolder;
         this.album = album;
         this.artist = artist;
+    }
+
+    private static final Pattern VIDEO = Pattern.compile("\\.(?:mp4|mkv|avi|mov|ts|m2ts|webm|m4v|mpg|mpeg)$",
+            Pattern.CASE_INSENSITIVE);
+
+    boolean isVideo() {
+        if (isFolder || url == null || url.trim().isEmpty()) return false;
+        String mime = mimeType == null ? "" : mimeType.trim().toLowerCase(Locale.ROOT);
+        if (mime.startsWith("video/") || mime.startsWith("object.item.videoitem")) return true;
+        if (mime.startsWith("audio/") || mime.startsWith("object.item.audioitem")
+                || mime.startsWith("text/") || PosterSource.image(mime, url)
+                || MediaDetails.subtitleMime(mime, url) != null) return false;
+        return (title != null && VIDEO.matcher(title).find()) || VIDEO.matcher(url.split("[?#]", 2)[0]).find();
     }
 
     @Override

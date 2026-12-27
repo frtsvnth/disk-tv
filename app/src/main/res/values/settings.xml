@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ru">
+    <style name="SettingsGroup">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="SettingsTab" parent="ActionButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAlignment">gravity</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:drawableTint">@color/button_text</item>
+        <item name="android:background">@drawable/settings_tab_bg</item>
+    </style>
+
+    <string name="settings_version">%1$s  ·  %2$s</string>
+    <string name="settings_playback">Плеер</string>
+    <string name="settings_tracks">Звук и субтитры</string>
+    <string name="settings_folders">Папки</string>
+    <string name="settings_application">Приложение</string>
+    <string name="settings_show_progress">Начатые видео на главной</string>
+    <string name="settings_show_recent">Недавние папки на главной</string>
+    <string name="settings_auto_next">Автозапуск следующей серии</string>
+    <string name="settings_seek">Шаг перемотки</string>
+    <string name="settings_seek_previews">Кадры при перемотке</string>
+    <string name="settings_aspect">Масштаб изображения</string>
+    <string name="settings_buffer">Сетевой буфер</string>
+    <string name="settings_frame_match">Подстройка частоты кадров</string>
+    <string name="settings_audio">Язык аудиодорожки</string>
+    <string name="settings_captions">Субтитры по умолчанию</string>
+    <string name="settings_caption_size">Размер субтитров</string>
+    <string name="settings_caption_style">Стиль субтитров</string>
+    <string name="settings_direction">Направление</string>
+    <string name="settings_on">Вкл.</string>
+    <string name="settings_off">Выкл.</string>
+
+    <string name="settings_auto_next_hint">После окончания серии встроенный плеер запустит следующую через 10 секунд. За это время переход можно отменить.</string>
+    <string name="settings_seek_hint">Во встроенном плеере нажимайте влево или вправо для точной перемотки. Удерживайте стрелку, чтобы ускориться.</string>
+    <string name="settings_seek_previews_hint">При перемотке встроенный плеер покажет кадр из видео, если позволяют формат файла и скорость сети.</string>
+    <string name="settings_aspect_hint">Режим «Вписать целиком» сохраняет пропорции кадра. При увеличении часть изображения может выйти за края экрана.</string>
+    <string name="settings_buffer_hint">Для ТВ с небольшим объёмом памяти выберите 16 МБ. Для видео с высоким битрейтом попробуйте 64 МБ.</string>
+    <string name="settings_frame_hint">Если телевизор поддерживает частоту видео, плеер подстроит её без смены разрешения. Экран может ненадолго погаснуть.</string>
+    <string name="settings_tracks_hint">Эти параметры действуют во встроенном плеере. Выбор дорожки для отдельного фильма имеет приоритет.</string>
+    <string name="settings_captions_hint">Форсированные субтитры переводят отдельные сцены или надписи, если в видео есть такая дорожка.</string>
+    <string name="settings_sort_hint">Порядок применяется ко всем папкам. По умолчанию файлы отсортированы по названию, и серия 2 идёт перед серией 10.</string>
+    <string name="settings_first_hint">Если включить эту настройку, папки будут выше файлов при любом порядке сортировки.</string>
+    <string name="settings_home_hint">Выберите, что показывать на главном экране. История просмотров и папок сохранится.</string>
+    <string name="settings_progress_hint">Если выключить, раздел «Продолжить просмотр» исчезнет с главного экрана. В папке можно будет продолжить видео с места остановки.</string>
+    <string name="settings_recent_hint">Если выключить, на главном экране останутся только закреплённые папки. История папок сохранится.</string>
+    <string name="settings_update_hint">Приложение проверяет обновления на GitHub при запуске. Установку новой версии нужно подтвердить на телевизоре.</string>
+
+    <string-array name="settings_seek_steps">
+        <item>1 секунда</item>
+        <item>2 секунды</item>
+        <item>5 секунд</item>
+        <item>10 секунд</item>
+    </string-array>
+    <string-array name="settings_aspect_modes">
+        <item>Вписать целиком</item>
+        <item>Приблизить с обрезкой</item>
+        <item>Растянуть</item>
+    </string-array>
+    <string-array name="settings_buffer_sizes">
+        <item>16 МБ</item>
+        <item>32 МБ</item>
+        <item>64 МБ</item>
+    </string-array>
+    <string-array name="settings_audio_languages">
+        <item>Как в Android</item>
+        <item>Русский</item>
+        <item>Английский</item>
+        <item>Украинский</item>
+        <item>Японский</item>
+        <item>Немецкий</item>
+        <item>Французский</item>
+    </string-array>
+    <string-array name="settings_caption_languages">
+        <item>Только форсированные</item>
+        <item>Выключены</item>
+        <item>Как в Android</item>
+        <item>Русский</item>
+        <item>Английский</item>
+        <item>Украинский</item>
+        <item>Японский</item>
+        <item>Немецкий</item>
+        <item>Французский</item>
+    </string-array>
+    <string-array name="settings_caption_sizes">
+        <item>Мелкие</item>
+        <item>Обычные</item>
+        <item>Крупные</item>
+        <item>Очень крупные</item>
+    </string-array>
+    <string-array name="settings_caption_styles">
+        <item>Стили из файла</item>
+        <item>Белый с обводкой</item>
+        <item>Жёлтый с обводкой</item>
+    </string-array>
+    <string-array name="settings_sort_fields">
+        <item>Название</item>
+        <item>Размер</item>
+        <item>Порядок сервера</item>
+        <item>Дата</item>
+        <item>Длительность</item>
+    </string-array>
+</resources>

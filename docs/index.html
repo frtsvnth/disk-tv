@@ -3,98 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080c17">
-  <meta name="description" content="Диск ТВ — бесплатный DLNA-плеер для Android TV. Смотрите фильмы с домашнего диска, выбирайте озвучку и продолжайте с места остановки.">
-  <meta property="og:title" content="Диск ТВ — фильмы с вашего диска">
-  <meta property="og:description" content="Смотрите видео с домашнего DLNA-сервера на Android TV. Скачайте APK, установите и откройте свой диск.">
-  <meta property="og:image" content="https://frtsvnth.github.io/disk-tv/assets/disktv-banner.jpg">
-  <meta property="og:url" content="https://frtsvnth.github.io/disk-tv/">
+  <meta name="theme-color" content="#080e1a">
+  <title>Диск ТВ — DLNA-плеер для Android TV и Google TV</title>
+  <meta name="description" content="Смотрите фильмы с компьютера или сетевого диска на телевизоре. Бесплатный DLNA-плеер с автозапуском серий, субтитрами и историей просмотра. Скачать APK для Android TV и Google TV.">
   <link rel="canonical" href="https://frtsvnth.github.io/disk-tv/">
-  <link rel="icon" type="image/png" href="assets/icon.png">
+  <meta property="og:url" content="https://frtsvnth.github.io/disk-tv/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Диск ТВ — ваши фильмы на телевизоре">
+  <meta property="og:description" content="Бесплатный DLNA-плеер для Android TV и Google TV. Откройте домашний диск и продолжите фильм с места остановки.">
+  <meta property="og:image" content="https://frtsvnth.github.io/disk-tv/assets/DiskTV-home.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Главный экран «Диск ТВ» с начатыми видео, сетевым диском и папками">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="style.css">
-  <title>Диск ТВ — фильмы с вашего диска</title>
 </head>
 <body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
-    <symbol id="disk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 13h18M7 17h.01M10 17h.01"/></symbol>
-    <symbol id="captions" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h3m4 0h3M7 15h10"/></symbol>
-    <symbol id="resume" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m3 1 5 3-5 3Z"/></symbol>
-  </svg>
   <a class="skip" href="#main">Перейти к содержимому</a>
   <header class="shell top">
-    <a class="brand" href="./"><img src="assets/icon.png" width="36" height="36" alt="">Диск ТВ</a>
-    <nav aria-label="Навигация">
+    <a class="brand" href="./"><img src="assets/mark.svg" width="42" height="36" alt="">Диск ТВ</a>
+    <nav aria-label="Разделы страницы">
       <a href="#features">Возможности</a>
       <a href="#install">Установка</a>
-      <a href="https://github.com/frtsvnth/disk-tv">GitHub</a>
+      <a href="#faq">Вопросы</a>
+      <a class="source" href="https://github.com/frtsvnth/disk-tv">
+        GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero shell" aria-labelledby="headline">
-      <div class="intro">
-        <p class="eyebrow"><span></span> Android TV и Google TV</p>
-        <h1 id="headline">Фильмы<br>с вашего <em>диска.</em></h1>
-        <p class="lede">Откройте домашний DLNA-сервер и смотрите видео на телевизоре. Выбирайте озвучку и продолжайте с места остановки.</p>
+    <section class="shell hero" aria-labelledby="headline">
+      <div>
+        <p class="platform">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 20h8"/></svg>
+          Android TV и Google TV
+        </p>
+        <h1 id="headline">Ваши фильмы<br><span>на телевизоре</span></h1>
+        <p class="lede">Смотрите видео с&nbsp;компьютера или сетевого диска через DLNA. Выбирайте озвучку и&nbsp;продолжайте с&nbsp;места остановки.</p>
         <div class="actions">
-          <a class="download" href="https://github.com/frtsvnth/disk-tv/releases/latest/download/DiskTV-New.apk"><svg aria-hidden="true"><use href="#download"/></svg>Скачать APK</a>
-          <a class="how" href="#install">Как установить</a>
+          <a class="download" href="https://github.com/frtsvnth/disk-tv/releases/latest/download/DiskTV-New.apk">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            Скачать APK
+          </a>
+          <a class="how" href="#install">
+            Как установить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+          </a>
         </div>
-        <p class="compat">Android 8.0 и новее <span>·</span> Бесплатно <span>·</span> Без аккаунта</p>
+        <p class="compat">Версия 1.7.1 <span>·</span> Android 8.0+ <span>·</span> Бесплатно</p>
       </div>
-      <div class="showcase">
-        <div class="television">
-          <div class="screen">
-            <img src="assets/disktv-banner.jpg" width="1100" height="619" alt="Логотип Диск ТВ: синяя киноплёнка вокруг экрана">
-            <div class="screen-controls" aria-hidden="true">
-              <div class="timeline"><span></span></div>
-              <div class="readout"><span>▶</span><span>12:48</span><span>Звук</span><span>Субтитры</span><span>1×</span></div>
-            </div>
-          </div>
-          <span class="led" aria-hidden="true"></span>
-        </div>
-        <div class="stand" aria-hidden="true"></div>
+      <div class="tv">
+        <a class="screen" href="assets/DiskTV-home.png" title="Открыть снимок крупнее">
+          <img src="assets/DiskTV-home.png" width="1920" height="1080" fetchpriority="high"
+               alt="Увеличить снимок главного экрана «Диск ТВ» с начатыми видео, домашним NAS и закреплёнными папками">
+        </a>
       </div>
     </section>
 
     <section class="shell features" id="features" aria-label="Возможности">
       <article>
-        <svg aria-hidden="true"><use href="#disk"/></svg>
-        <h2>Ваш диск в сети</h2>
-        <p>Приложение находит DLNA-серверы и показывает папки с видео.</p>
+        <svg aria-hidden="true" viewBox="0 0 32 32">
+          <path d="M4 13V6m0 7h7M4.6 12a12 12 0 1 1 .8 10"/>
+          <path class="solid" d="M13 11.6a.8.8 0 0 1 1.2-.7l7 4.4a.8.8 0 0 1 0 1.4l-7 4.4a.8.8 0 0 1-1.2-.7Z"/>
+        </svg>
+        <h2>Продолжайте с главной</h2>
+        <p>Нажмите ОК на карточке фильма, чтобы досмотреть его. Удерживайте ОК на папке, чтобы закрепить её.</p>
       </article>
       <article>
-        <svg aria-hidden="true"><use href="#captions"/></svg>
-        <h2>Управление с пульта</h2>
-        <p>Звук, субтитры и скорость под шкалой. Долгое ОК открывает выбор плеера.</p>
+        <svg aria-hidden="true" viewBox="0 0 32 32">
+          <path d="M25 6v20M7 7.7a1.4 1.4 0 0 1 2.2-1.2l12 8.3a1.4 1.4 0 0 1 0 2.4l-12 8.3A1.4 1.4 0 0 1 7 24.3Z"/>
+        </svg>
+        <h2>Серия за серией</h2>
+        <p>Если плеер распознает следующую серию в&nbsp;той же папке, он запустит её через 10&nbsp;секунд. Переход можно отменить.</p>
       </article>
       <article>
-        <svg aria-hidden="true"><use href="#resume"/></svg>
-        <h2>Помнит, где остановились</h2>
-        <p>Встроенный плеер и Vimu используют общую историю просмотра.</p>
+        <svg aria-hidden="true" viewBox="0 0 32 32">
+          <rect x="3" y="5" width="26" height="19" rx="3"/><circle cx="21.5" cy="11.5" r="2.2"/>
+          <path d="m3.5 20.5 7-7 8 8 4-4 6 5M11 28h10"/>
+        </svg>
+        <h2>Постеры и кадры</h2>
+        <p>Узнавайте фильмы по обложкам с&nbsp;диска. При перемотке плеер покажет кадр, если формат и&nbsp;скорость сети позволяют.</p>
       </article>
     </section>
 
-    <section class="shell install" id="install" aria-labelledby="install-title">
+    <section class="shell split" id="install" aria-labelledby="installation">
       <div>
-        <p class="eyebrow">Установка</p>
-        <h2 id="install-title">От APK до просмотра</h2>
-        <p>Телевизор и DLNA-сервер должны быть в одной локальной сети.</p>
-        <p class="migration">Уже была старая версия? <a href="https://github.com/frtsvnth/disk-tv#обновления-на-телевизоре">Как перенести историю</a>.</p>
+        <h2 id="installation">Как установить</h2>
+        <p>Понадобится телевизор или приставка с&nbsp;Android&nbsp;8.0 и&nbsp;новее. Регистрация не&nbsp;нужна.</p>
+        <a class="text-link" href="https://github.com/frtsvnth/disk-tv/releases/latest/download/DiskTV-New.apk">
+          Скачать DiskTV-New.apk
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        </a>
       </div>
       <ol>
-        <li><strong>Скачайте APK</strong><p>Возьмите <a href="https://github.com/frtsvnth/disk-tv/releases/latest/download/DiskTV-New.apk">последнюю версию</a> и перенесите файл на телевизор через USB или по сети.</p></li>
-        <li><strong>Откройте файл на телевизоре</strong><p>Запустите APK в файловом менеджере и подтвердите установку. Android может попросить разрешение для этого источника.</p></li>
-        <li><strong>Выберите диск</strong><p>Откройте «Диск ТВ», выберите найденный сервер и запустите видео. О новых версиях приложение сообщит само.</p></li>
+        <li>
+          <h3>Передайте APK на телевизор</h3>
+          <p>Скачайте файл на компьютер или телефон. Перенесите его на телевизор по сети или на USB‑накопителе.</p>
+        </li>
+        <li>
+          <h3>Откройте файл</h3>
+          <p>Выберите APK в&nbsp;файловом менеджере и&nbsp;подтвердите установку. Android может запросить разрешение на установку из этого источника.</p>
+        </li>
+        <li>
+          <h3>Откройте домашний диск</h3>
+          <p>Включите DLNA на компьютере, роутере или NAS. Подключите телевизор к&nbsp;той же сети и&nbsp;выберите диск на главном экране «Диск ТВ».</p>
+        </li>
       </ol>
+    </section>
+
+    <section class="shell split" id="faq" aria-labelledby="answers">
+      <div>
+        <h2 id="answers">Частые вопросы</h2>
+        <a class="text-link" href="https://github.com/frtsvnth/disk-tv#управление-с-пульта">
+          Управление с пульта
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+      <div>
+        <details>
+          <summary>Почему телевизор не видит диск?</summary>
+          <p>Проверьте, что на устройстве с&nbsp;видео запущен DLNA‑сервер и&nbsp;оба устройства в&nbsp;одной домашней сети. Гостевой Wi‑Fi может мешать поиску. Нажмите «Обновить» на главной. Приложение не открывает сетевые папки SMB напрямую.</p>
+        </details>
+        <details>
+          <summary>Как найти фильм и выбрать озвучку?</summary>
+          <p>В&nbsp;папке нажмите ← для поиска по названию или → для сортировки. Во&nbsp;время просмотра нажмите ↓, чтобы выбрать звук, субтитры и&nbsp;скорость. Для выбора другого плеера удерживайте ОК на файле в&nbsp;папке.</p>
+        </details>
+        <details>
+          <summary>Какие серии запускаются автоматически?</summary>
+          <p>Встроенный плеер ищет следующий номер в&nbsp;названиях файлов. Подойдут, например, <code>Маяк.S01E02.mkv</code> и&nbsp;<code>Маяк.S01E03.mkv</code>. При пропуске или нескольких вариантах автозапуска нет. Чтобы отключить его, откройте «Настройки» → «Плеер».</p>
+        </details>
+        <details>
+          <summary>Как добавить свой постер?</summary>
+          <p>Положите <code>Маяк.jpg</code> рядом с&nbsp;<code>Маяк.mkv</code> и&nbsp;убедитесь, что DLNA‑сервер показывает изображение. Если в&nbsp;папке один фильм, подойдёт и&nbsp;<code>poster.jpg</code>. Сервер также может передать обложку в&nbsp;описании видео. Если её нет, плеер попробует взять кадр из фильма.</p>
+        </details>
+        <details>
+          <summary>Как скрыть историю на главном экране?</summary>
+          <p>Откройте «Настройки» → «Приложение». Выключите показ начатых видео или недавних папок. Закреплённые папки останутся на главной, а&nbsp;продолжить фильм можно будет из его папки.</p>
+        </details>
+        <details>
+          <summary>Где проверять обновления?</summary>
+          <p>«Диск ТВ» проверяет обновления при запуске. Для ручной проверки откройте «Настройки» → «Приложение» → «Проверить обновления» и&nbsp;подтвердите установку новой версии на телевизоре.</p>
+        </details>
+      </div>
     </section>
   </main>
   <footer class="shell footer">
-    <a class="brand" href="./"><img src="assets/icon.png" width="32" height="32" alt="">Диск ТВ</a>
+    <a class="brand" href="./"><img src="assets/mark.svg" width="32" height="28" alt="">Диск ТВ</a>
     <nav aria-label="Ссылки проекта">
       <a href="https://github.com/frtsvnth/disk-tv">Исходники</a>
-      <a href="https://github.com/frtsvnth/disk-tv/releases">Релизы</a>
+      <a href="https://github.com/frtsvnth/disk-tv/releases">Версии</a>
       <a href="https://github.com/frtsvnth/disk-tv/issues">Сообщить об ошибке</a>
     </nav>
   </footer>

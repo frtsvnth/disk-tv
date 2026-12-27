@@ -1,24 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="screen_padding">56dp</dimen>
-    <dimen name="section_title_top">24dp</dimen>
-    <dimen name="section_gap">16dp</dimen>
-    <dimen name="tile_corner">16dp</dimen>
-    <dimen name="glass_corner">20dp</dimen>
-    <dimen name="pill_corner">21dp</dimen>
-    <dimen name="tile_size">260dp</dimen>
-    <dimen name="tile_height">300dp</dimen>
-    <dimen name="item_height">72dp</dimen>
-    <dimen name="header_height">60dp</dimen>
-    <dimen name="fab_size">56dp</dimen>
-    <dimen name="spacing_small">8dp</dimen>
-    <dimen name="spacing_normal">16dp</dimen>
-    <dimen name="spacing_large">24dp</dimen>
-    <dimen name="home_server_card">114dp</dimen>
-    <dimen name="home_servers_height">122dp</dimen>
-    <dimen name="home_recent_card">66dp</dimen>
-    <dimen name="home_recent_height">74dp</dimen>
+    <dimen name="film_art_width">170dp</dimen>
     <dimen name="player_rows_height">156dp</dimen>
     <dimen name="player_expanded_timeline_margin">212dp</dimen>
     <dimen name="player_compact_timeline_margin">22dp</dimen>
+    <dimen name="home_continue_height">130dp</dimen>
+    <dimen name="home_servers_height">164dp</dimen>
+    <dimen name="home_recent_height">76dp</dimen>
 </resources>
