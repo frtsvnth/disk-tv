@@ -3,6 +3,10 @@
 local.properties
 *.apk
 *.jks
+*.p12
+*.pfx
+*.lineage
+DiskTV-signing-*.zip
 *.keystore
 *.pem
 *.key

@@ -15,11 +15,21 @@
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 [Сайт проекта](https://frtsvnth.github.io/disk-tv/) ·
-**[Скачать DiskTV-1.7.1.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.1/DiskTV-1.7.1.apk)** ·
+**[Скачать DiskTV-1.7.2.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.2/DiskTV-1.7.2.apk)** ·
 [Все версии](https://github.com/frtsvnth/disk-tv/releases) ·
 [Сообщить о проблеме](https://github.com/frtsvnth/disk-tv/issues)
 
-## Что изменилось в 1.7.1
+## Что изменилось в 1.7.2
+
+С версии **1.7.2 (сборка 16)** «Диск ТВ» на всех поддерживаемых телевизорах
+проверяет подпись каждого следующего обновления постоянным ключом проекта.
+На Android 13 и новее приложение также переходит на новый сертификат.
+
+Установите обновление поверх официальной версии «Диск ТВ». Удалять приложение
+и очищать данные не нужно. Настройки, история просмотра и закреплённые папки
+сохранятся. [Как проверить подпись APK](#подписи-обновлений).
+
+## Главный экран и плеер с версии 1.7.1
 
 ![Главный экран «Диск ТВ» с демонстрационными данными](branding/DiskTV-home.png)
 
@@ -32,10 +42,10 @@
 - **Сортировка.** Нажмите → на строке списка. По умолчанию папки идут первыми, а серия 2 — перед серией 10. Можно выбрать размер, дату, длительность или порядок сервера, изменить направление и группировку. Выбор действует во всех папках.
 - **Настройки главной.** В разделе «Настройки» → «Приложение» можно по отдельности скрыть начатые видео и недавние папки. Закреплённые папки останутся на виду. История продолжит сохраняться.
 
-После обновления прежние позиции останутся доступны в папках. Карточки «Продолжить
-просмотр» появятся по мере просмотра видео в версии 1.7.1. Если убрать отдельную
-карточку с главной, позиция в папке сохранится. Отметка «Просмотрено» убирает
-и карточку, и сохранённую позицию.
+Если вы обновляетесь с версии до 1.7.1, прежние позиции остаются доступны
+в папках. Карточки «Продолжить просмотр» появятся, когда вы снова откроете видео.
+Если убрать карточку с главной, позиция в папке сохранится. Отметка «Просмотрено»
+убирает и карточку, и сохранённую позицию.
 
 ## Установка
 
@@ -43,7 +53,7 @@
 для 32- и 64-битных устройств. Подключите телевизор и медиасервер к одной локальной
 сети по Wi-Fi или Ethernet и включите на сервере DLNA / UPnP MediaServer.
 
-1. Скачайте [DiskTV-1.7.1.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.1/DiskTV-1.7.1.apk).
+1. Скачайте [DiskTV-1.7.2.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.2/DiskTV-1.7.2.apk).
 2. Передайте APK на телевизор и откройте его в файловом менеджере.
 3. Если Android запросит разрешение на установку из этого приложения, подтвердите его.
 4. Запустите «Диск ТВ». В разделе «Диски в сети» серверы появляются по мере обнаружения.
@@ -53,16 +63,11 @@
 
 ```sh
 adb connect TV_ADDRESS:5555
-adb -s TV_ADDRESS:5555 install -r DiskTV-1.7.1.apk
+adb -s TV_ADDRESS:5555 install -r DiskTV-1.7.2.apk
 adb -s TV_ADDRESS:5555 shell am start -n io.frtsvnth.disktv/ru.tuvio.tools.dlnaclient.MainActivity
 ```
 
 ### Обновления и перенос истории
-
-При обновлении пакета `io.frtsvnth.disktv` с той же подписью история и настройки
-сохраняются. Если на телевизоре осталось совместимое прежнее приложение с такой
-же подписью, «Диск ТВ» при запуске однократно перенесёт из него историю и настройки.
-Перенос работает локально в одну сторону и сохраняет уже заданные значения.
 
 При открытии главного экрана приложение проверяет обновления на GitHub, если
 прошло не менее 30 минут с последней успешной проверки. Запустить проверку вручную можно через «Настройки» →
@@ -71,8 +76,41 @@ adb -s TV_ADDRESS:5555 shell am start -n io.frtsvnth.disktv/ru.tuvio.tools.dlnac
 
 Для обновления выберите «Обновить» и подтвердите установку в системном окне.
 При первом обновлении Android может попросить разрешить установку из «Диск ТВ».
-Перед запуском установщика приложение проверяет размер APK, SHA-256, номер сборки,
-имя пакета и подпись.
+Имя пакета остаётся прежним — `io.frtsvnth.disktv`.
+
+Если на телевизоре осталось старое приложение `ru.tuvio.tools.dlnaclient`,
+«Диск ТВ» при запуске может однократно перенести из него историю и настройки.
+Для этого Android должен подтвердить совместимость подписей, а старая версия
+должна поддерживать перенос. Уже заданные настройки сохраняются.
+
+### Подписи обновлений
+
+Один и тот же APK подходит для всех поддерживаемых телевизоров. При установке
+Android выбирает сертификат с учётом версии системы. Для смены ключа используется
+[схема подписи APK v3.1](https://source.android.com/docs/security/features/apksigning/v3-1).
+
+| Версия Android | Сертификат APK | Отпечаток сертификата SHA-256 |
+| --- | --- | --- |
+| 8–12L (API 26–32) | Прежний Android Debug | `da943c218a48af271f3f35fa23fdc4a7801b125ca160e63d652a593acbc1ac51` |
+| 13 и новее (API 33+) | Новый Disk TV Release | `93ef754f9fc655af88be2a4b83a1f3fe1062fe26063d4d923a77bf7107678368` |
+
+Если на телевизоре **уже установлена версия 1.7.2 или новее**, при обновлении
+через приложение обязательна ещё одна проверка на всех версиях Android.
+«Диск ТВ» берёт подпись всего APK из поля `releaseSignature` в манифесте
+`update-new.json` и проверяет её встроенным открытым ключом Disk TV Release.
+Если подпись отсутствует или неверна, приложение не откроет установщик.
+Проверки размера файла, SHA-256, имени пакета, версии и сертификата APK
+также остаются в силе.
+
+При переходе на 1.7.2 из более ранней версии действует прежняя проверка.
+При ручной установке сверьте SHA-256 файла с [SHA256SUMS.txt](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.2/SHA256SUMS.txt)
+из того же выпуска. Чтобы сверить сертификаты с таблицей, используйте
+[`apksigner`](https://developer.android.com/tools/apksigner) из Android SDK.
+
+```sh
+shasum -a 256 DiskTV-1.7.2.apk
+"$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs DiskTV-1.7.2.apk
+```
 
 ## Управление с пульта
 
@@ -184,38 +222,53 @@ cd disk-tv
 
 ### Подписанная сборка
 
-Закрытый ключ не входит в репозиторий. Задайте переменные окружения
-`DISKTV_KEYSTORE`, `DISKTV_KEYSTORE_PASSWORD`, `DISKTV_KEY_ALIAS` и
-`DISKTV_KEY_PASSWORD`. Для установки поверх существующего приложения
-понадобится тот же ключ подписи. Без настройки подписи сборка будет неподписанной.
+Gradle создаёт неподписанный release-APK. Подпись и подготовку файлов выпуска
+выполняет [tools/sign_release.py](tools/sign_release.py). Нужны Python 3, JDK 17
+и переменная `ANDROID_HOME`, указывающая на SDK с каталогом `build-tools/34.0.0`.
 
-Из корня проекта соберите APK и подготовьте файлы обновления. Команда для
-генерации манифеста использует путь к SDK из `ANDROID_HOME`.
+Задайте `DISKTV_SIGNING_DIR` как путь к каталогу ключей вне репозитория.
+В нём должны находиться три файла.
+
+| Файл | Назначение |
+| --- | --- |
+| `compat.p12` | Прежний ключ с псевдонимом `compat` для Android 8–12L |
+| `release.p12` | Постоянный ключ с псевдонимом `disktv` для Android 13+ и подписи обновлений на всех версиях |
+| `rotation.lineage` | История смены ключа, связывающая прежний и новый сертификаты |
+
+Из корня проекта выполните обе команды.
 
 ```sh
 ./gradlew assembleCurrentRelease
-cp app/build/outputs/apk/current/release/app-current-release.apk DiskTV-New.apk
-cp DiskTV-New.apk DiskTV-1.7.1.apk
-python3 tools/update_manifest.py DiskTV-New.apk --aapt "$ANDROID_HOME/build-tools/34.0.0/aapt" > update-new.json
-shasum -a 256 DiskTV-1.7.1.apk DiskTV-New.apk > SHA256SUMS.txt
+python3 tools/sign_release.py
 ```
+
+В macOS скрипт автоматически получает локальный пароль из Связки ключей.
+Для ручного ввода используйте `python3 tools/sign_release.py --prompt`.
+Скрипт сохраняет существующие выпуски. Для повторной сборки той же версии
+укажите другой родительский каталог с помощью `--output`.
 
 ### Публикация на GitHub
 
-Создайте стабильный выпуск с тегом `v1.7.1` и приложите четыре файла —
-`DiskTV-1.7.1.apk`, `DiskTV-New.apk`, `update-new.json` и `SHA256SUMS.txt`.
+Для версии 1.7.2 (`versionCode 16`) скрипт подготовит четыре файла в
+`build/DiskTV-1.7.2/`. Приложите их к стабильному выпуску с тегом `v1.7.2`.
+
+| Файл | Назначение |
+| --- | --- |
+| `DiskTV-1.7.2.apk` | Ручная установка с сайта или GitHub |
+| `DiskTV-New.apk` | Тот же подписанный APK для встроенного обновления |
+| `update-new.json` | Манифест обновления с полем `releaseSignature` |
+| `SHA256SUMS.txt` | Контрольные суммы обеих копий APK |
+
+Приложение загружает [манифест последнего выпуска](https://github.com/frtsvnth/disk-tv/releases/latest/download/update-new.json)
+и проверяет точный адрес APK для указанной версии, например
+`https://github.com/frtsvnth/disk-tv/releases/download/v1.7.2/DiskTV-New.apk`.
 Обе копии подписанного APK должны иметь одинаковую контрольную сумму.
 
-Для ручной установки используйте файл с номером версии. Для встроенного обновления
-приложение читает `https://github.com/frtsvnth/disk-tv/releases/latest/download/update-new.json`.
-Уже установленные версии проверяют точный адрес APK для конкретного тега, например
-`https://github.com/frtsvnth/disk-tv/releases/download/v1.7.1/DiskTV-New.apk`.
-
 Для следующего выпуска увеличьте `versionCode` и обновите `versionName`
-в [app/build.gradle](app/build.gradle). Подставьте новый номер в тег, имя
-публичного APK, команды сборки и ссылки для скачивания в обеих языковых частях
-README и в [docs/index.html](docs/index.html). Заново создайте манифест и файл
-контрольных сумм. Имена `DiskTV-New.apk` и `update-new.json` оставьте прежними.
+в [app/build.gradle](app/build.gradle). Подставьте новый номер в тег и ссылки
+для скачивания в обеих языковых частях README и в [docs/index.html](docs/index.html).
+Заново соберите и подпишите выпуск. Имена `DiskTV-New.apk` и `update-new.json`
+оставьте прежними.
 
 ### Локальные устройства
 
@@ -236,6 +289,7 @@ README и в [docs/index.html](docs/index.html). Заново создайте �
 - `MainActivity`, `BrowserActivity`, `FolderItems` — главный экран, навигация и поиск.
 - `PlayerActivity`, `ResumeStore`, `RecentStore` — воспроизведение и история.
 - `PlayerResolver`, `PlayerPicker`, `PlayerPreferences`, `SettingsActivity` — выбор плеера и настройки.
+- `UpdateClient`, `UpdateRelease` — загрузка обновлений и проверка подписи.
 - [branding](branding) — логотип и баннер приложения.
 
 ## Лицензия
@@ -247,4 +301,4 @@ README и в [docs/index.html](docs/index.html). Заново создайте �
 **English** · Disk TV is an Android TV and Google TV DLNA browser with a built-in
 Media3 player, a Continue Watching row, pinned folders and in-folder search.
 Hold OK on a video to choose another player. Requires Android 8.0+.
-[Download DiskTV-1.7.1.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.1/DiskTV-1.7.1.apk).
+[Download DiskTV-1.7.2.apk](https://github.com/frtsvnth/disk-tv/releases/download/v1.7.2/DiskTV-1.7.2.apk).

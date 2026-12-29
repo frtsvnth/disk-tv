@@ -10,8 +10,8 @@ android {
         applicationId 'io.frtsvnth.disktv'
         minSdk 26
         targetSdk 34
-        versionCode 15
-        versionName '1.7.1'
+        versionCode 16
+        versionName '1.7.2'
     }
 
     buildFeatures {
@@ -25,22 +25,11 @@ android {
         }
     }
 
-    signingConfigs {
-        if (System.getenv('DISKTV_KEYSTORE')) {
-            publicRelease {
-                storeFile file(System.getenv('DISKTV_KEYSTORE'))
-                storePassword System.getenv('DISKTV_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('DISKTV_KEY_ALIAS')
-                keyPassword System.getenv('DISKTV_KEY_PASSWORD')
-            }
-        }
-    }
-
     buildTypes {
+        // tools/sign_release.py signs the aligned APK with the rotation lineage.
         release {
             minifyEnabled false
             shrinkResources false
-            if (System.getenv('DISKTV_KEYSTORE')) signingConfig signingConfigs.publicRelease
         }
         debug {
             signingConfig signingConfigs.debug
